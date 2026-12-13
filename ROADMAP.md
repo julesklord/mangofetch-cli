@@ -1,6 +1,6 @@
 # 🗺️ MangoFetch Engineering Roadmap
 
-> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat across the `mangoSuite` (`mangofetch-cli` `v0.2.0` + `mangofetch-core` `v0.8.1`).
+> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat across the `mangoSuite` (`mangofetch-cli` `v0.2.0` + `mangofetch-core` `v0.8.2`).
 
 ## Executive Summary
 
@@ -8,19 +8,19 @@
 
 ---
 
-## 🟢 Completed Phases (mangoSuite v0.3.x – v0.8.1 / CLI v0.2.0)
+## 🟢 Completed Phases (mangoSuite v0.3.x – v0.8.2 / CLI v0.2.0)
 
 - **[x] Standalone CLI Split (`mangofetch-cli` `v0.1.x` – `v0.2.0`):** Decoupled pure headless CLI execution from the `ratatui` TUI repository for CI, cron jobs, and server automation.
-- **[x] Shared `mangofetch-cli-common` Integration:** Eliminated duplicated CLI modules by consuming `mangofetch-cli-common` and `PlatformRegistry::with_default_platforms()` directly from `mangofetch-core` `v0.8.1`.
+- **[x] Shared `mangofetch-cli-common` Integration:** Eliminated duplicated CLI modules by consuming `mangofetch-cli-common` and `PlatformRegistry::with_default_platforms()` directly from `mangofetch-core` `v0.8.2`.
 - **[x] Queue & CLI Reliability Fixes:** Wired `--audio-only` through `EnqueueRequest`, scoped `wait_for_queue` exit codes to newly enqueued tasks, and enforced clean non-zero exits on failure.
-- **[x] Atomic Binary Provisioning & Error Surfacing:** Synced `mangofetch-core` `v0.8.1` atomic `yt-dlp`/`ffmpeg` updates, auth/cookie/IP error classification, and fallback extractor diagnostics.
+- **[x] Atomic Binary Provisioning & Error Surfacing:** Synced `mangofetch-core` `v0.8.2` atomic `yt-dlp`/`ffmpeg` updates, auth/cookie/IP error classification, and fallback extractor diagnostics.
 - **[x] Automated Smoke Test Refresh:** Updated `scripts/test_urls.json` with verified live URLs across platforms and updated `scripts/daily_test.py` to run non-interactively with `--yes`.
 
 ---
 
 ## 🟡 Next Up: Parity & Usability (v0.9.x)
 
-- **[ ] GUI & Extractor Parity:** Align `mangofetch-gui` (`egui`/`eframe`) with `mangofetch-core` `v0.8.1` and sync upstream extractor improvements.
+- **[ ] GUI & Extractor Parity:** Align `mangofetch-gui` (`egui`/`eframe`) with `mangofetch-core` `v0.8.2` and sync upstream extractor improvements.
 - **[ ] Short CLI Aliases (`mango`):** Evaluate optional `mango` short wrapper aliases (`d`, `dm`, `ls`, `cfg`, etc.).
 - **[ ] Cookie-Aware Test Matrix:** Extend `scripts/daily_test.py` with optional cookie-profile coverage for login-walled platforms (e.g., Reddit).
 
