@@ -1,5 +1,6 @@
 [sources]
 crates-io = { registry = "https://github.com/rust-lang/crates.io-index" }
+allow-git = ["https://github.com/julesklord/mangofetch"]
 
 [checks]
 licenses = true

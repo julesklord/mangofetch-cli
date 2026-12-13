@@ -1906,6 +1906,17 @@ name = "mangofetch-cli"
 version = "0.2.0"
 dependencies = [
  "anyhow",
+ "clap",
+ "mangofetch-cli-common",
+ "tokio",
+]
+
+[[package]]
+name = "mangofetch-cli-common"
+version = "0.8.1"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#3f77c81c0e0a22cd5e6bfcfcf160c7cafce7974d"
+dependencies = [
+ "anyhow",
  "async-trait",
  "clap",
  "dirs",
@@ -1919,8 +1930,7 @@ dependencies = [
 [[package]]
 name = "mangofetch-core"
 version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "036263ceb2dd5341f70f3b3dc83cbbd609e5bc66d65e0787e666e12d8959b08f"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#3f77c81c0e0a22cd5e6bfcfcf160c7cafce7974d"
 dependencies = [
  "aes",
  "anyhow",
@@ -1963,8 +1973,7 @@ dependencies = [
 [[package]]
 name = "mangofetch-plugin-sdk"
 version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fed095b92a8aa088b160fdb9770eb5d7c030b3319f2956bde5073fc845b305b"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#3f77c81c0e0a22cd5e6bfcfcf160c7cafce7974d"
 dependencies = [
  "anyhow",
  "async-trait",

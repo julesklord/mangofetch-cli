@@ -16,14 +16,7 @@ name = "mangofetch"
 path = "src/main.rs"
 
 [dependencies]
-mangofetch-core = { version = "0.8.1", features = [
-    "platforms",
-] }
-clap = { version = "4.4", features = ["derive", "cargo"] }
-indicatif = "0.18"
-tokio = { version = "1", features = ["full", "macros", "rt"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+mangofetch-cli-common = { git = "https://github.com/julesklord/mangofetch.git", branch = "main" }
 anyhow = "1"
-async-trait = "0.1"
-dirs = "6.0.0"
+clap = { version = "4.4", features = ["derive", "cargo"] }
+tokio = { version = "1", features = ["full", "macros", "rt"] }
