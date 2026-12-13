@@ -1877,7 +1877,7 @@ dependencies = [
 
 [[package]]
 name = "mangofetch-cli"
-version = "0.2.0"
+version = "0.8.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -1888,7 +1888,8 @@ dependencies = [
 [[package]]
 name = "mangofetch-cli-common"
 version = "0.8.2"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#c99733dd0f82e7dec83c5e77492e85ebce964b9a"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3dcf805649947365d2fea0879d6b3d2315e490d438d02df1d0b9650d0bc0ba2b"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1904,7 +1905,8 @@ dependencies = [
 [[package]]
 name = "mangofetch-core"
 version = "0.8.2"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#c99733dd0f82e7dec83c5e77492e85ebce964b9a"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4b5ff11130054d164c1538625e497e9e4d1a7bd2d8a630f73324bc46187e2e1d"
 dependencies = [
  "aes",
  "anyhow",
@@ -1946,7 +1948,8 @@ dependencies = [
 [[package]]
 name = "mangofetch-plugin-sdk"
 version = "0.8.2"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#c99733dd0f82e7dec83c5e77492e85ebce964b9a"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c04bc39079c74bb442892a873c05b4f925fbe30b1a23e845e1bb2d69b8d133ec"
 dependencies = [
  "anyhow",
  "serde",

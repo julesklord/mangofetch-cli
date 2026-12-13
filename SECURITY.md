@@ -6,8 +6,8 @@ Only the latest minor release receives security updates.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.2.x   | ✅        |
-| < 0.2   | ❌        |
+| 0.8.x   | ✅        |
+| < 0.8   | ❌        |
 
 ## Reporting a Vulnerability
 

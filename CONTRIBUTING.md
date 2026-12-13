@@ -43,7 +43,7 @@ scripts/                 # Live smoke tests (daily_test.py, test_urls.json)
 cargo-deny.toml          # License, advisory, and source checks
 ```
 
-Shared CLI subcommands, themes, progress bars, output formatters, and download engines live in **`mangofetch-cli-common`** and **`mangofetch-core`** inside the [`julesklord/mangofetch`](https://github.com/julesklord/mangofetch) repository. See the [Local Development](README.md#local-development) section in `README.md` for overriding those dependencies with `[patch."https://github.com/julesklord/mangofetch.git"]`.
+Shared CLI subcommands, themes, progress bars, output formatters, and download engines live in **`mangofetch-cli-common`** and **`mangofetch-core`** inside the [`julesklord/mangofetch`](https://github.com/julesklord/mangofetch) repository. See the [Local Development](README.md#local-development) section in `README.md` for overriding those crates.io dependencies with `[patch.crates-io]`.
 
 ## Before Opening a Pull Request
 

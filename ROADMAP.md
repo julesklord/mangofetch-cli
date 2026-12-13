@@ -1,6 +1,6 @@
 # 🗺️ MangoFetch Engineering Roadmap
 
-> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat across the `mangoSuite` (`mangofetch-cli` `v0.2.0` + `mangofetch-core` `v0.8.2`).
+> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat across the `mangoSuite` (`mangofetch-cli` + `mangofetch-core` `v0.8.2`).
 
 ## Executive Summary
 
@@ -8,10 +8,10 @@
 
 ---
 
-## 🟢 Completed Phases (mangoSuite v0.3.x – v0.8.2 / CLI v0.2.0)
+## 🟢 Completed Phases (mangoSuite v0.3.x – v0.8.2)
 
 - **[x] Standalone CLI Split (`mangofetch-cli` `v0.1.x` – `v0.2.0`):** Decoupled pure headless CLI execution from the `ratatui` TUI repository for CI, cron jobs, and server automation.
-- **[x] Shared `mangofetch-cli-common` Integration:** Eliminated duplicated CLI modules by consuming `mangofetch-cli-common` and `PlatformRegistry::with_default_platforms()` directly from `mangofetch-core` `v0.8.2`.
+- **[x] Shared `mangofetch-cli-common` Integration & `v0.8.2` Parity:** Eliminated duplicated CLI modules by consuming `mangofetch-cli-common = "0.8.2"` and `PlatformRegistry::with_default_platforms()` directly from `mangofetch-core` `v0.8.2`.
 - **[x] Queue & CLI Reliability Fixes:** Wired `--audio-only` through `EnqueueRequest`, scoped `wait_for_queue` exit codes to newly enqueued tasks, and enforced clean non-zero exits on failure.
 - **[x] Atomic Binary Provisioning & Error Surfacing:** Synced `mangofetch-core` `v0.8.2` atomic `yt-dlp`/`ffmpeg` updates, auth/cookie/IP error classification, and fallback extractor diagnostics.
 - **[x] Automated Smoke Test Refresh:** Updated `scripts/test_urls.json` with verified live URLs across platforms and updated `scripts/daily_test.py` to run non-interactively with `--yes`.

@@ -44,7 +44,7 @@ It delegates subcommands, themes, output formatting, and progress bars to **`man
 
 `mangofetch-cli` is part of the `mangoSuite` modular stack:
 * **[mangofetch](https://github.com/julesklord/mangofetch)**: Core engine SDK (`mangofetch-core`), shared CLI runner (`mangofetch-cli-common`), plugin SDK (`mangofetch-plugin-sdk`), and interactive Ratatui TUI (`mangofetch`).
-* **[mangofetch-cli](https://github.com/julesklord/mangofetch-cli)** (This repo): Non-interactive, scriptable pure-CLI frontend (`v0.2.0`).
+* **[mangofetch-cli](https://github.com/julesklord/mangofetch-cli)** (This repo): Non-interactive, scriptable pure-CLI frontend (`v0.8.2`).
 * **[mangofetch-gui](https://github.com/julesklord/mangofetch-gui)**: Hardware-accelerated desktop GUI built with `egui` & `eframe`.
 
 ## Cross-Platform Compatibility
@@ -131,10 +131,10 @@ mangofetch --theme zen download "https://www.youtube.com/watch?v=aqz-KE-bpKQ" --
 
 ## Local Development
 
-`mangofetch-cli` pulls `mangofetch-cli-common` (and transitively `mangofetch-core` and `mangofetch-plugin-sdk`) from `https://github.com/julesklord/mangofetch.git`. To develop against a local checkout of `mangofetch`, add a `[patch]` section to your workspace `Cargo.toml`:
+`mangofetch-cli` resolves `mangofetch-cli-common` (and transitively `mangofetch-core` and `mangofetch-plugin-sdk`) from crates.io (`0.8.2`). To develop against a local checkout of `mangofetch`, add a `[patch.crates-io]` section to your workspace `Cargo.toml`:
 
 ```toml
-[patch."https://github.com/julesklord/mangofetch.git"]
+[patch.crates-io]
 mangofetch-cli-common = { path = "../../forks/mangofetch/mangofetch-cli-common" }
 mangofetch-core = { path = "../../forks/mangofetch/mangofetch-core" }
 mangofetch-plugin-sdk = { path = "../../forks/mangofetch/mangofetch-plugin-sdk" }
