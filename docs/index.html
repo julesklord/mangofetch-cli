@@ -456,7 +456,7 @@
         <div class="manbar">
             <div class="wrap">
                 <span>MANGOFETCH-CLI(1)</span>
-                <span>v0.x · rust download toolkit</span>
+                <span>v0.2.0 · mangofetch-core 0.8.1</span>
                 <span>General Commands Manual</span>
             </div>
         </div>
@@ -537,7 +537,7 @@
                 <h2 class="sec-title">Un comando, cualquier fuente</h2>
                 <pre
                     class="code-block"
-                ><span class="kw">mangofetch</span> <span class="c1">&lt;download|download-multiple|info|check&gt;</span> [URL|FILE] [FLAGS]</pre>
+                ><span class="kw">mangofetch</span> [--theme brutalist|zen|auto] [--ascii-only] &lt;download|download-multiple|info|send|list|clean|config|check|update|logs|about&gt; [ARGS]</pre>
             </section>
 
             <!-- DESCRIPTION -->
@@ -549,10 +549,11 @@
                 <p class="prose">
                     <strong>mangofetch-cli</strong> es la interfaz no
                     interactiva del mangoSuite: sin ventanas, sin clics, solo
-                    exit codes predecibles. Corre sobre Tokio, detecta y
-                    auto-provisiona binarios externos cuando hacen falta, y
-                    habla con más de 1000 plataformas a través de
-                    <code>mangofetch-core</code>.
+                    exit codes predecibles. Delega el runner CLI y formateo a
+                    <code>mangofetch-cli-common</code>, corre sobre Tokio y
+                    <code>mangofetch-core</code>, provisiona y actualiza
+                    binarios externos de forma atómica, y habla con más de 1000
+                    plataformas.
                 </p>
             </section>
 
@@ -651,16 +652,16 @@
                 <h2 class="sec-title">Uso rápido</h2>
                 <div class="usage-grid">
                     <div>
-                        <h3 class="block-title">Descargar un único URL</h3>
+                        <h3 class="block-title">Descargar sin confirmación</h3>
                         <pre
                             class="code-block"
-                        ><span class="kw">mangofetch</span> download https://example.com/video</pre>
+                        ><span class="kw">mangofetch</span> download https://example.com/video --yes</pre>
                     </div>
                     <div>
-                        <h3 class="block-title">Descarga por lotes</h3>
+                        <h3 class="block-title">Solo audio por lotes</h3>
                         <pre
                             class="code-block"
-                        ><span class="kw">mangofetch</span> download-multiple links.txt</pre>
+                        ><span class="kw">mangofetch</span> download-multiple links.txt --yes</pre>
                     </div>
                     <div>
                         <h3 class="block-title">Metadatos sin descargar</h3>

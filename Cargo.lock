@@ -1888,7 +1888,7 @@ dependencies = [
 [[package]]
 name = "mangofetch-cli-common"
 version = "0.8.1"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#fa1b0471bd1545820dea8c3ca363e6753cae4503"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#8e6dd9d8b160f3aafbad1b95e67929f6163e6de4"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1904,7 +1904,7 @@ dependencies = [
 [[package]]
 name = "mangofetch-core"
 version = "0.8.1"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#fa1b0471bd1545820dea8c3ca363e6753cae4503"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#8e6dd9d8b160f3aafbad1b95e67929f6163e6de4"
 dependencies = [
  "aes",
  "anyhow",
@@ -1946,7 +1946,7 @@ dependencies = [
 [[package]]
 name = "mangofetch-plugin-sdk"
 version = "0.8.1"
-source = "git+https://github.com/julesklord/mangofetch.git?branch=main#fa1b0471bd1545820dea8c3ca363e6753cae4503"
+source = "git+https://github.com/julesklord/mangofetch.git?branch=main#8e6dd9d8b160f3aafbad1b95e67929f6163e6de4"
 dependencies = [
  "anyhow",
  "serde",

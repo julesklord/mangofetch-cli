@@ -4,7 +4,7 @@ Thanks for taking the time to contribute.
 
 ## Prerequisites
 
-- [Rust](https://rustup.rs/) 1.70+ (stable toolchain)
+- [Rust](https://rustup.rs/) `stable` toolchain (Edition 2021, with `rustfmt` and `clippy` components)
 - [Git](https://git-scm.com/)
 
 No Node.js, pnpm, or frontend tooling is required for CLI development.
@@ -22,7 +22,7 @@ Run the CLI directly during development:
 ```bash
 cargo run -p mangofetch-cli -- --help
 cargo run -p mangofetch-cli -- check
-cargo run -p mangofetch-cli -- download https://example.com/video
+cargo run -p mangofetch-cli -- download https://example.com/video --yes
 ```
 
 Build a release binary:
@@ -31,52 +31,46 @@ Build a release binary:
 cargo build -p mangofetch-cli --release
 ```
 
-The binary will be at `target/release/mangofetch-cli` (or `mangofetch-cli.exe` on Windows).
+The binary will be at `target/release/mangofetch` (or `target/release/mangofetch.exe` on Windows).
 
-## Project structure
+## Project Structure
 
 ```
-mangofetch-cli/        # CLI binary crate (clap + indicatif)
-│   └── src/
-│       ├── main.rs     # Command definitions and dispatch
-│       └── reporter.rs # CLI progress bar reporter
-mangofetch-core/       # Shared library crate
-│   └── src/
-│       ├── core/       # Download engine, dependencies, HTTP client, yt-dlp integration
-│       │   ├── manager/    # Queue, recovery, download log
-│       │   ├── traits.rs   # DownloadReporter trait
-│       │   └── ...
-│       └── models/     # Data structures (queue items, settings)
-└── mangofetch-lib/        # Platform implementations (YouTube, Instagram, etc.)
+mangofetch-cli/          # Thin CLI binary crate (clap entrypoint + unit tests)
+└── src/
+    └── main.rs          # Subcommand dispatch to mangofetch_cli_common
+scripts/                 # Live smoke tests (daily_test.py, test_urls.json)
+cargo-deny.toml          # License, advisory, and source checks
 ```
 
-## Before opening a pull request
+Shared CLI subcommands, themes, progress bars, output formatters, and download engines live in **`mangofetch-cli-common`** and **`mangofetch-core`** inside the [`julesklord/mangofetch`](https://github.com/julesklord/mangofetch) repository. See the [Local Development](README.md#local-development) section in `README.md` for overriding those dependencies with `[patch."https://github.com/julesklord/mangofetch.git"]`.
+
+## Before Opening a Pull Request
 
 Run these checks locally:
 
 ```bash
-cargo fmt --all
-cargo clippy --workspace --all-targets
-cargo test --workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+MANGOFETCH_OFFLINE=1 cargo test --workspace --bins --tests
 ```
 
 All three must pass cleanly before submitting.
 
-## What to work on
+## What to Work On
 
-- **Bug fixes**: If you find a bug, open an issue first, then submit a fix.
-- **New platforms**: Add a new downloader in `mangofetch-core/src/platforms/` implementing the `PlatformDownloader` trait.
-- **Core improvements**: Enhancements to the download queue, progress reporting, or dependency management in `mangofetch-core`.
-- **Documentation**: Improvements to README, inline docs, or usage examples.
+- **CLI wrapper & packaging**: CLI UX, flag ergonomics, test coverage in `mangofetch-cli/src/main.rs`, and `scripts/` tooling.
+- **Shared CLI / Core / Extractors**: Shared subcommand behavior belongs in `mangofetch-cli-common`, and platform downloaders implementing `PlatformDownloader` belong in `mangofetch-core` (`julesklord/mangofetch`).
+- **Documentation**: Improvements to `README.md`, examples, and `docs/index.html`.
 
-## Commit style
+## Commit Style
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`. Keep the subject under 72 characters.
 
-## Security issues
+## Security Issues
 
 Do not file public issues for security problems. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-By contributing you agree that your changes are licensed under [GPL-3.0](LICENSE).
+By contributing you agree that your changes are licensed under [GPL-3.0-or-later](LICENSE).

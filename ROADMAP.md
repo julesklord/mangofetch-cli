@@ -1,61 +1,40 @@
 # 🗺️ MangoFetch Engineering Roadmap
 
-> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat.
+> **Authoritative Context:** We prioritize modularity, memory safety, and minimal dependency bloat across the `mangoSuite` (`mangofetch-cli` `v0.2.0` + `mangofetch-core` `v0.8.1`).
 
 ## Executive Summary
 
-MangoFetch has successfully transitioned from a monolithic GUI/CLI hybrid into a highly decoupled, CLI-first media engine (`v0.2.x` -> `v0.3.x`). The next 12-18 months will focus on extending the core via plugins, re-introducing a highly optimized GUI through a meta-crate architecture, and venturing into decentralized distribution.
+`mangofetch-cli` provides the dedicated non-interactive CLI frontend for MangoFetch. It now delegates all CLI command parsing, dispatch, formatting, and progress reporting directly to `mangofetch-cli-common` and `mangofetch-core` (from `julesklord/mangofetch`), keeping this crate lean and strictly synchronized with the core engine.
 
 ---
 
-## 🟢 Phase 1: UX Polish & TUI Integration (v0.3.x - v0.5.x)
+## 🟢 Completed Phases (mangoSuite v0.3.x – v0.8.1 / CLI v0.2.0)
 
-Our immediate focus was refining the terminal experience and implementing the TUI.
-
-- **[x] v0.3.1 - Rebranding & Core Cleanup:** Finalize the "OmniGet" to "MangoFetch" transition.
-- **[x] v0.4.0 - Interactive TUI (`ratatui`):** Full-screen terminal interface for queue monitoring.
-- **[x] v0.5.0 - Tropical Themes:** 11 fruit themes, mouse support, dynamic settings.
-- **[x] v0.5.2 - Maintenance & Security:** UUID temp files, cleanup logic, security fixes.
-- **[x] v0.5.3 - Performance & Security:** Async fs operations, security fixes, comprehensive tests.
-- **[x] v0.5.4 - Code Health:** Refactored overly long functions, extensive test coverage.
-- **[x] v0.5.5 - TUI UX:** Animations toggle, double-q quit, keybindings display, simplified status bar.
-- **[ ] Alias System (`mango`):** Implement the secondary `mango` binary and short subcommands.
+- **[x] Standalone CLI Split (`mangofetch-cli` `v0.1.x` – `v0.2.0`):** Decoupled pure headless CLI execution from the `ratatui` TUI repository for CI, cron jobs, and server automation.
+- **[x] Shared `mangofetch-cli-common` Integration:** Eliminated duplicated CLI modules by consuming `mangofetch-cli-common` and `PlatformRegistry::with_default_platforms()` directly from `mangofetch-core` `v0.8.1`.
+- **[x] Queue & CLI Reliability Fixes:** Wired `--audio-only` through `EnqueueRequest`, scoped `wait_for_queue` exit codes to newly enqueued tasks, and enforced clean non-zero exits on failure.
+- **[x] Atomic Binary Provisioning & Error Surfacing:** Synced `mangofetch-core` `v0.8.1` atomic `yt-dlp`/`ffmpeg` updates, auth/cookie/IP error classification, and fallback extractor diagnostics.
+- **[x] Automated Smoke Test Refresh:** Updated `scripts/test_urls.json` with verified live URLs across platforms and updated `scripts/daily_test.py` to run non-interactively with `--yes`.
 
 ---
 
-## 🟡 Phase 2: Extensibility & Ecosystem (v0.6.x)
+## 🟡 Next Up: Parity & Usability (v0.9.x)
 
-MangoFetch cannot natively support every platform on earth. We must decentralize platform extraction logic to the community.
-
-- **[ ] SDK Stabilization:** Finalize the ABI for `mangofetch-plugin-sdk`.
-- **[ ] Dynamic Loading:** Robust error handling for loading `.so`/`.dll` plugins at runtime.
-- **[ ] Plugin Manager:** Add CLI commands to discover, install, and update community plugins (`mango plugin install <name>`).
+- **[ ] GUI & Extractor Parity:** Align `mangofetch-gui` (`egui`/`eframe`) with `mangofetch-core` `v0.8.1` and sync upstream extractor improvements.
+- **[ ] Short CLI Aliases (`mango`):** Evaluate optional `mango` short wrapper aliases (`d`, `dm`, `ls`, `cfg`, etc.).
+- **[ ] Cookie-Aware Test Matrix:** Extend `scripts/daily_test.py` with optional cookie-profile coverage for login-walled platforms (e.g., Reddit).
 
 ---
 
-## 🟠 Phase 3: GUI Reintegration & Meta-Crate (v0.6.x)
+## 🟠 Ecosystem & Extensibility (v1.0.0)
 
-We will provide a premium desktop experience without compromising the CLI user base.
-
-- **[ ] The Umbrella Crate:** Restructure the workspace to release a `mangofetch` crate that bundles both the CLI and GUI, while `mangofetch-cli` remains standalone.
-- **[ ] Tauri v2 GUI (`mangofetch-gui`):** Develop a lightweight, heavily optimized graphical interface that acts strictly as a client to `mangofetch-core`.
-- **[ ] IPC Optimization:** Ensure communication between the Rust core and the WebView frontend is non-blocking and memory-efficient.
+- **[ ] Plugin SDK Stabilization:** Finalize `ABI_VERSION` guarantees for `mangofetch-plugin-sdk` and plugin management CLI subcommands.
+- **[ ] Distributed Swarm & P2P Relay Hardening:** Expand `MANGOFETCH_RELAY` swarm features, resume support, and multi-instance queue coordination.
 
 ---
 
-## 🔴 Phase 4: Decentralization & Scaling (v0.6.x+)
+## 🛡️ Continuous Auditing & Quality Standards
 
-Moving beyond single-client downloads into distributed network topologies.  
-
-- **[ ] P2P Relay (`MANGOFETCH_RELAY`):** fully realize the P2P swarm logic for downloading and sharing large media archives.
-- **[ ] Distributed Queueing:** Allow multiple MangoFetch instances (e.g., a server and a laptop) to share a single download queue.
-
----
-
-## 🛡️ Continuous Auditing & Technical Debt
-
-As we move fast, we must continuously pay down technical debt:
-
-1. **Dependency Minimization:** Regularly run `cargo tree` and `cargo audit` to prune unused or vulnerable crates.
-2. **Test Coverage:** Maintain integration tests for the queue engine. Any new platform extractor must include mocked network tests.
-3. **Documentation:** Keep `README.md` and `AGENTS.md` strictly aligned with the current architectural state.
+1. **Dependency & Advisory Hygiene:** Run `cargo deny check`, `cargo fmt --all -- --check`, and `cargo clippy --workspace --all-targets -- -D warnings`.
+2. **Offline-Safe Testing:** Keep CLI unit tests fast under `MANGOFETCH_OFFLINE=1` alongside isolated live downloads via `MANGOFETCH_DATA_DIR`.
+3. **Documentation Alignment:** Keep `README.md`, `ROADMAP.md`, `CONTRIBUTING.md`, and `docs/index.html` aligned with `mangofetch-cli-common` and `mangofetch-core`.
