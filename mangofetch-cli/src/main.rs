@@ -12,7 +12,7 @@ use crate::output::{
 use crate::reporter::{BrutalistTheme, CLIReporter, CliTheme, PlainTheme};
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use mangofetch_core::core::manager::queue::DownloadQueue;
+use mangofetch_core::core::manager::queue::{DownloadQueue, EnqueueRequest};
 use mangofetch_core::core::manager::recovery;
 use mangofetch_core::core::registry::PlatformRegistry;
 use mangofetch_core::core::traits::DownloadReporter;
@@ -256,7 +256,7 @@ async fn main() -> Result<()> {
             audio_only,
             yes,
         } => {
-            perform_download(
+            let enqueued_ids = perform_download(
                 &url,
                 output,
                 quality,
@@ -271,7 +271,7 @@ async fn main() -> Result<()> {
                 &theme,
             )
             .await?;
-            if wait_for_queue(&queue).await {
+            if wait_for_queue(&queue, &enqueued_ids).await {
                 std::process::exit(1);
             }
         }
@@ -293,6 +293,7 @@ async fn main() -> Result<()> {
 
             let total = urls.len();
             let mut failed = 0;
+            let mut enqueued_ids = Vec::new();
 
             println!(
                 "{}📥 Starting batch download of {} URLs{}...\n",
@@ -303,7 +304,7 @@ async fn main() -> Result<()> {
 
             for (idx, url) in urls.iter().enumerate() {
                 println!("  [{}/{}] Queueing: {}", idx + 1, total, url);
-                if let Err(e) = perform_download(
+                match perform_download(
                     url,
                     output.clone(),
                     None,
@@ -319,13 +320,16 @@ async fn main() -> Result<()> {
                 )
                 .await
                 {
-                    eprintln!(
-                        "  {}✗ Error queueing: {}{}",
-                        theme.color_error(),
-                        e,
-                        theme.color_reset()
-                    );
-                    failed += 1;
+                    Ok(ids) => enqueued_ids.extend(ids),
+                    Err(e) => {
+                        eprintln!(
+                            "  {}✗ Error queueing: {}{}",
+                            theme.color_error(),
+                            e,
+                            theme.color_reset()
+                        );
+                        failed += 1;
+                    }
                 }
             }
 
@@ -333,7 +337,7 @@ async fn main() -> Result<()> {
                 "{}",
                 format_batch_summary(total, total - failed, failed, &theme)
             );
-            if wait_for_queue(&queue).await || failed > 0 {
+            if wait_for_queue(&queue, &enqueued_ids).await || failed > 0 {
                 std::process::exit(1);
             }
         }
@@ -699,7 +703,7 @@ async fn perform_download(
     queue: &Arc<tokio::sync::Mutex<DownloadQueue>>,
     reporter: Option<Arc<dyn DownloadReporter>>,
     theme: &Arc<dyn CliTheme>,
-) -> Result<()> {
+) -> Result<Vec<u64>> {
     let downloader = registry
         .find_platform(url)
         .ok_or_else(|| anyhow::anyhow!("No supported platform found for URL"))?;
@@ -743,7 +747,7 @@ async fn perform_download(
                         theme.color_warning(),
                         theme.color_reset()
                     );
-                    return Ok(());
+                    return Ok(Vec::new());
                 }
             }
             Err(e) => {
@@ -754,7 +758,7 @@ async fn perform_download(
                     theme.color_reset()
                 );
                 if !confirm("  Download anyway?", true) {
-                    return Ok(());
+                    return Ok(Vec::new());
                 }
             }
         }
@@ -771,6 +775,11 @@ async fn perform_download(
         mangofetch_core::core::dependencies::ensure_dependencies(false, reporter.clone()).await?;
 
     let media_info = media_info.ok();
+    let download_mode = if audio_only {
+        Some("audio".to_string())
+    } else {
+        None
+    };
 
     if let Some(ref info) = media_info {
         if info.media_type == mangofetch_core::models::media::MediaType::Playlist {
@@ -782,40 +791,35 @@ async fn perform_download(
                 info.available_qualities.len()
             );
 
+            let mut ids = Vec::with_capacity(info.available_qualities.len());
             for entry in &info.available_qualities {
                 let id = recovery::get_next_id();
+                ids.push(id);
                 let entry_url = &entry.url;
                 let entry_title = &entry.label;
 
                 let mut q = queue.lock().await;
-                q.enqueue(
+                q.enqueue_request(
                     id,
-                    entry_url.to_string(),
-                    platform_name.clone(),
-                    entry_title.clone(),
-                    output_dir.clone(),
-                    None,
-                    quality.clone(),
-                    video_format.clone(),
-                    audio_format.clone(),
-                    audio_quality.clone(),
-                    None,
-                    None,
-                    None,
-                    None,
-                    None,
-                    None,
-                    None, // We don't have full info for each entry yet
-                    None,
-                    None,
-                    downloader.clone(),
-                    deps.ytdlp.clone(),
-                    audio_only,
+                    EnqueueRequest::new(
+                        entry_url.clone(),
+                        platform_name.clone(),
+                        entry_title.clone(),
+                        output_dir.clone(),
+                        downloader.clone(),
+                    )
+                    .download_mode(download_mode.clone())
+                    .quality(quality.clone())
+                    .video_format(video_format.clone())
+                    .audio_format(audio_format.clone())
+                    .audio_quality(audio_quality.clone())
+                    .ytdlp_path(deps.ytdlp.clone())
+                    .from_hotkey(false),
                 );
                 drop(q);
             }
             mangofetch_core::core::manager::queue::try_start_next(queue.clone()).await;
-            return Ok(());
+            return Ok(ids);
         }
     }
 
@@ -840,46 +844,46 @@ async fn perform_download(
     let id = recovery::get_next_id();
 
     let mut q = queue.lock().await;
-    q.enqueue(
+    q.enqueue_request(
         id,
-        url.to_string(),
-        platform_name,
-        media_info
-            .as_ref()
-            .map(|i| i.title.clone())
-            .unwrap_or_else(|| url.to_string()),
-        output_dir,
-        None,
-        quality,
-        video_format,
-        audio_format,
-        audio_quality,
-        None,
-        None,
-        None,
-        None,
-        None,
-        None,
-        media_info,
-        None,
-        None,
-        downloader,
-        deps.ytdlp,
-        audio_only,
+        EnqueueRequest::new(
+            url.to_string(),
+            platform_name,
+            media_info
+                .as_ref()
+                .map(|i| i.title.clone())
+                .unwrap_or_else(|| url.to_string()),
+            output_dir,
+            downloader,
+        )
+        .download_mode(download_mode)
+        .quality(quality)
+        .video_format(video_format)
+        .audio_format(audio_format)
+        .audio_quality(audio_quality)
+        .media_info(media_info)
+        .ytdlp_path(deps.ytdlp)
+        .from_hotkey(false),
     );
 
     drop(q);
     mangofetch_core::core::manager::queue::try_start_next(queue.clone()).await;
-    Ok(())
+    Ok(vec![id])
 }
 
-async fn wait_for_queue(queue: &Arc<tokio::sync::Mutex<DownloadQueue>>) -> bool {
+async fn wait_for_queue(
+    queue: &Arc<tokio::sync::Mutex<DownloadQueue>>,
+    enqueued_ids: &[u64],
+) -> bool {
+    if enqueued_ids.is_empty() {
+        return false;
+    }
     let timeout = std::time::Duration::from_secs(30 * 60);
     let start = tokio::time::Instant::now();
     loop {
         if start.elapsed() >= timeout {
             eprintln!("\n⏱ Queue timed out after 30 minutes.");
-            break;
+            return true;
         }
         tokio::time::sleep(tokio::time::Duration::from_millis(500)).await;
         let q = queue.lock().await;
@@ -888,10 +892,11 @@ async fn wait_for_queue(queue: &Arc<tokio::sync::Mutex<DownloadQueue>>) -> bool 
         }
     }
     recovery::list().iter().any(|i| {
-        matches!(
-            i.status,
-            mangofetch_core::models::queue::QueueStatus::Error { .. }
-        )
+        enqueued_ids.contains(&i.id)
+            && matches!(
+                i.status,
+                mangofetch_core::models::queue::QueueStatus::Error { .. }
+            )
     })
 }
 
