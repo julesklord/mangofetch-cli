@@ -6,38 +6,38 @@
   },
   {
     "name": "Instagram",
-    "url": "https://www.instagram.com/reels/C5-zS7iv7jU/",
-    "description": "Instagram Reel"
+    "url": "https://www.instagram.com/p/BQ0eAlwhDrw/",
+    "description": "Instagram video post"
   },
   {
     "name": "TikTok",
-    "url": "https://www.tiktok.com/@khaby.lame/video/7085711652086254853",
-    "description": "Popular TikTok video"
+    "url": "https://www.tiktok.com/@pokemonlife22/video/7059698374567611694",
+    "description": "Short public TikTok video"
   },
   {
     "name": "Twitter/X",
-    "url": "https://twitter.com/X/status/1683321516037042176",
-    "description": "X logo reveal"
+    "url": "https://twitter.com/BrooklynNets/status/1349794411333394432",
+    "description": "Twitter/X video post"
   },
   {
     "name": "Reddit",
     "url": "https://www.reddit.com/r/videos/comments/6u9r22/short_video_test/",
-    "description": "Short Reddit video"
+    "description": "Short Reddit video (requires browser cookies)"
   },
   {
     "name": "Twitch",
-    "url": "https://www.twitch.tv/esl_csgo/clip/AwkwardAmbitiousWafflePMSTwin",
+    "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
     "description": "Twitch Clip"
   },
   {
     "name": "Pinterest",
-    "url": "https://www.pinterest.com/pin/1013303116130438183/",
+    "url": "https://www.pinterest.com/pin/664281013778109217/",
     "description": "Pinterest Video Pin"
   },
   {
     "name": "Vimeo",
-    "url": "https://vimeo.com/22439234",
-    "description": "Vimeo Staff Pick"
+    "url": "https://player.vimeo.com/video/98044508",
+    "description": "Vimeo player embed (Pier Solar trailer)"
   },
   {
     "name": "Bilibili",
@@ -46,13 +46,13 @@
   },
   {
     "name": "Bluesky",
-    "url": "https://bsky.app/profile/bsky.app/post/3ju2e5adi5u2y",
-    "description": "Bluesky post"
+    "url": "https://bsky.app/profile/bsky.app/post/3l3vgf77uco2g",
+    "description": "Bluesky video post"
   },
   {
     "name": "Telegram",
-    "url": "https://t.me/durov/1",
-    "description": "Telegram post"
+    "url": "https://t.me/europa_press/613",
+    "description": "Telegram public channel video"
   },
   {
     "name": "Magnet Link",
@@ -61,7 +61,7 @@
   },
   {
     "name": "Direct Link",
-    "url": "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
-    "description": "Direct MP4 link"
+    "url": "https://www.w3schools.com/html/mov_bbb.mp4",
+    "description": "Direct MP4 link (Big Buck Bunny clip)"
   }
 ]

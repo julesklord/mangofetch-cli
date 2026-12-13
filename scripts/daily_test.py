@@ -54,7 +54,7 @@ def run_test():
         print(f"URL: {site['url']}")
 
         # Run mangofetch-cli download
-        # We use 'cargo run -p mangofetch-cli -- download <url> --output <results_dir>'
+        # We use 'cargo run -p mangofetch-cli -- download <url> --output <results_dir> --yes'
         try:
             # Create a temp output dir for this site to avoid clutter
             site_output_dir = os.path.join(RESULTS_DIR, site['name'].replace('/', '_'))
@@ -64,7 +64,8 @@ def run_test():
             cmd = [
                 "cargo", "run", "-p", "mangofetch-cli", "--",
                 "download", site['url'],
-                "--output", site_output_dir
+                "--output", site_output_dir,
+                "--yes"
             ]
 
             # Using subprocess.run to capture output
